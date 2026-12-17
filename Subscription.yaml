@@ -9,5 +9,5 @@ spec:
   source: redhat-operators
   sourceNamespace: openshift-marketplace
   name: kubevirt-hyperconverged
-  startingCSV: kubevirt-hyperconverged-operator.v4.22.9
+  startingCSV: kubevirt-hyperconverged-operator.v4.22.18
   channel: "stable"
