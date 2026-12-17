@@ -25,7 +25,7 @@ spec:
           storageClassName: nfs-storage
           resources:
             requests:
-              storage: 10Gi
+              storage: 50Gi
 
   template:
     metadata:
