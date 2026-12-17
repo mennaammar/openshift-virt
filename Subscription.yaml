@@ -10,3 +10,4 @@ spec:
   sourceNamespace: openshift-marketplace
   name: kubevirt-hyperconverged
   channel: "stable"
+  startingCSV: kubevirt-hyperconverged-operator.v4.22.18
