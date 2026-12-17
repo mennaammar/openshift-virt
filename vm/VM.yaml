@@ -1,0 +1,36 @@
+apiVersion: kubevirt.io/v1
+kind: VirtualMachine
+metadata:
+  name: rhel-9-minimal
+spec:
+  dataVolumeTemplates:
+  - metadata:
+      name: imported-volume-mk4lj
+    spec:
+      sourceRef:
+        kind: DataSource
+        name: rhel9
+        namespace: openshift-virtualization-os-images
+      storage:
+        resources: {}
+  instancetype:
+    inferFromVolume: imported-volume-mk4lj
+    inferFromVolumeFailurePolicy: Ignore
+  preference:
+    inferFromVolume: imported-volume-mk4lj
+    inferFromVolumeFailurePolicy: Ignore
+  runStrategy: Always
+  template:
+    spec:
+      domain:
+        devices:
+          video:
+            type: virtio
+        memory:
+          guest: 512Mi
+        resources: {}
+      terminationGracePeriodSeconds: 180
+      volumes:
+      - dataVolume:
+          name: imported-volume-mk4lj
+        name: imported-volume-mk4lj
